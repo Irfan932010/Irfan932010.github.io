@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Borders & Breakthroughs — (404) Failing Upward</title>
+  <meta name="description" content="Celebrate failure in immigrant journeys — stories, interactive map, and an anonymous forum." />
+
+  <style>
+    /* ---------- Reset & base ---------- */
+    :root{
+      --bg1: #f6f4f2;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0f766e; /* teal */
+      --accent-2: #7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 6px 18px rgba(15,15,15,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #f0f7fb 0%, #f6f4f2 35%, #fffaf6 100%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .container{max-width:1100px; width:100%}
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo {
+      width:56px; height:56px; border-radius:12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: 0 8px 24px rgba(124,58,237,0.14);
+      display:flex; align-items:center; justify-content:center;
+      color:white; font-weight:700; font-size:20px;
+    }
+    h1{font-size:20px; margin:0}
+    p.lead{margin:0; color:var(--muted)}
+
+    nav{margin-left:auto; display:flex; gap:8px; align-items:center}
+    .navlink{
+      background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px; border-radius:8px;
+      cursor:pointer; font-weight:600; color:var(--accent);
+    }
+
+    main{display:grid; gap:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+    }
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+
+    /* Cards */
+    .card{background:var(--card); border-radius:12px; padding:16px; box-shadow:var(--shadow);}
+    .card h2{margin-top:0; margin-bottom:8px;}
+    .muted{color:var(--muted); font-size:14px}
+
+    /* Stories */
+    .stories{display:grid; gap:12px}
+    .story{
+      border-radius:10px; padding:12px; background:linear-gradient(180deg,#fff #fbfbff);
+      border:1px solid rgba(15,15,15,0.03);
+    }
+    .story small{display:block; color:var(--muted); margin-bottom:8px}
+    .story p{margin:0 0 8px 0}
+
+    .actions{display:flex; gap:8px; margin-top:8px}
+    button{
+      cursor:pointer;
+      padding:8px 12px; border-radius:8px; border:0; font-weight:600;
+    }
+    .btn-primary{background:var(--accent); color:white}
+    .btn-ghost{background:transparent; border:1px solid rgba(0,0,0,0.06)}
+
+    /* Map */
+    .map {display:flex; flex-direction:column; gap:10px; align-items:stretch}
+    .map-svg{width:100%; height:260px; border-radius:8px; background: linear-gradient(180deg,#e8f3f2,#ffffff); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden}
+    .region{cursor:pointer}
+    .map-legend{display:flex; gap:10px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+
+    /* Forum */
+    form{display:flex; flex-direction:column; gap:8px}
+    textarea{min-height:90px; resize:vertical; padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.08)}
+    input[type="text"]{padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.08)}
+    .forum-list{display:grid; gap:10px; max-height:300px; overflow:auto}
+    .post{background:linear-gradient(180deg,#fff,#fcfcff); padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.04)}
+    .post small{color:var(--muted)}
+
+    footer{margin-top:14px; color:var(--muted); font-size:14px; text-align:center}
+
+    /* Modal / 404 popup */
+    .modal-backdrop{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,0.35); z-index:60}
+    .modal{background:white; padding:20px; border-radius:12px; width:min(540px,92%); box-shadow:0 20px 60px rgba(10,10,10,0.2)}
+    .modal h3{margin:0 0 6px 0}
+    .close{margin-left:auto; cursor:pointer; padding:6px; border-radius:8px; border:1px solid rgba(0,0,0,0.06)}
+    .tag{display:inline-block; padding:6px 8px; border-radius:999px; background:linear-gradient(90deg,#f0f6ff,#f7f6ff); border:1px solid rgba(0,0,0,0.04); font-size:13px}
+
+    /* small helpers */
+    .small{font-size:13px}
+    .hint{color:var(--muted); font-size:13px}
+    .broken { color: #be123c; font-weight:700; text-decoration:underline dotted }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="brand" aria-hidden="true">
+        <div class="logo">B&B</div>
+        <div>
+          <h1>(404) Failing Upward — Borders & Breakthroughs</h1>
+          <p class="lead">Reframe immigrant failures as lessons. Built with iterative AI collaboration.</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="navlink" id="nav-stories">Stories</button>
+        <button class="navlink" id="nav-map">Map</button>
+        <button class="navlink" id="nav-forum">Forum</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="grid">
+        <!-- Left column: Stories & Map -->
+        <div style="display:flex;flex-direction:column; gap:14px;">
+          <!-- Stories Card -->
+          <section class="card" id="section-stories" aria-labelledby="stories-title">
+            <h2 id="stories-title">Stories of Struggle</h2>
+            <p class="muted">Short accounts that show how setbacks shaped new paths. Some are user-submitted, some generated from templates — all meant to honor learning through failure.</p>
+
+            <div class="stories" id="stories-list" aria-live="polite">
+              <!-- JS will populate sample stories here -->
+            </div>
+
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn-primary" id="gen-story">Generate AI-style Story</button>
+              <button class="btn-ghost" id="open-submission">Share Your Story</button>
+              <button class="btn-ghost" id="broken-link">Check application status (broken link)</button>
+            </div>
+          </section>
+
+          <!-- Map Card -->
+          <section class="card" id="section-map" aria-labelledby="map-title">
+            <h2 id="map-title">Map of Mistakes</h2>
+            <p class="muted">Click regions to see common immigration setbacks & how they were turned into breakthroughs.</p>
+            <div class="map">
+              <div class="map-svg" role="img" aria-label="Simplified world map with clickable regions">
+                <!-- Simple stylized 'map' using SVG shapes for regions -->
+                <svg viewBox="0 0 800 360" style="width:100%; height:100%;">
+                  <!-- background sea -->
+                  <rect width="800" height="360" fill="transparent" />
+                  <!-- Regions (very stylized) -->
+                  <g id="regions">
+                    <rect class="region" id="region-north-america" x="40" y="40" width="200" height="120" rx="14" fill="#ffffff" stroke="#e2f7f4" stroke-width="2"></rect>
+                    <rect class="region" id="region-south-america" x="80" y="180" width="120" height="120" rx="12" fill="#fff8f0" stroke="#fff0e6" stroke-width="2"></rect>
+                    <rect class="region" id="region-europe" x="280" y="40" width="160" height="100" rx="12" fill="#fff" stroke="#eef2ff" stroke-width="2"></rect>
+                    <rect class="region" id="region-africa" x="320" y="160" width="160" height="140" rx="12" fill="#fffaf6" stroke="#fff4e6" stroke-width="2"></rect>
+                    <rect class="region" id="region-asia" x="480" y="30" width="240" height="200" rx="12" fill="#f7fff9" stroke="#e6fff4" stroke-width="2"></rect>
+                    <rect class="region" id="region-oceania" x="620" y="230" width="120" height="80" rx="10" fill="#fff" stroke="#f0f8ff" stroke-width="2"></rect>
+                    <!-- labels -->
+                    <text x="140" y="110" fill="#0f172a" font-size="13" text-anchor="middle">North America</text>
+                    <text x="140" y="245" fill="#0f172a" font-size="13" text-anchor="middle">South America</text>
+                    <text x="360" y="85" fill="#0f172a" font-size="13" text-anchor="middle">Europe</text>
+                    <text x="400" y="230" fill="#0f172a" font-size="13" text-anchor="middle">Africa</text>
+                    <text x="600" y="130" fill="#0f172a" font-size="13" text-anchor="middle">Asia</text>
+                    <text x="680" y="275" fill="#0f172a" font-size="13" text-anchor="middle">Oceania</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="map-legend" id="map-info">
+                <!-- dynamic info -->
+                <div class="tag">Tap a region</div>
+                <div class="hint">Common setbacks and lessons will appear here.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right column: Forum & About -->
+        <aside style="display:flex; flex-direction:column; gap:14px;">
+          <section class="card" id="section-forum" aria-labelledby="forum-title">
+            <h2 id="forum-title">Fail Forward Forum</h2>
+            <p class="muted">Share anonymously. Your submission may be displayed publicly in the site as an inspiration for others.</p>
+
+            <form id="forum-form" aria-label="Anonymous forum submission">
+              <input type="text" id="author" placeholder="Your nickname (optional)" aria-label="nickname" />
+              <textarea id="message" placeholder="Share a failure that later turned into a lesson..." aria-label="message" required></textarea>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-primary" type="submit">Post Anonymously</button>
+                <button class="btn-ghost" id="clear-posts" type="button">Clear Posts</button>
+              </div>
+            </form>
+
+            <div class="forum-list" id="posts" aria-live="polite" style="margin-top:10px">
+              <!-- posts rendered here -->
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="about-title">
+            <h2 id="about-title">Project & Hosting</h2>
+            <p class="small muted">This is a demo for All Star Code Hack-AI-thon Challenge #2: (404) Failing Upward.</p>
+            <p class="small">To host on <strong>GitHub Pages</strong>: create a repo, add this file as <code>index.html</code>, push to <code>main</code>, then enable Pages from the repo settings (serve from root).</p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn-ghost" id="download-json">Export Forum (.json)</button>
+              <button class="btn-ghost" id="import-json">Import Forum (demo)</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer>
+        <div>Built with experimentation in mind — every bug is a badge of honor.</div>
+        <div class="muted small" style="margin-top:6px">Tip: try the "Generate AI-style Story" button to see how iteration with AI might look.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="display:flex; flex-direction:column;">
+          <h3 id="modal-title">(404) — A Failure to Find</h3>
+          <small id="modal-sub" class="muted">A reminder: failure often points to a new direction.</small>
+        </div>
+        <button class="close" id="modal-close" aria-label="Close modal">close</button>
+      </div>
+      <div id="modal-body" style="margin-top:12px">
+        <!-- dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * Data & sample stories
+     ***********************/
+    const sampleStories = [
+      {
+        id: 's1',
+        region: 'North America',
+        title: 'Visa Denied, New Door Opened',
+        body: "My first application for a student visa was denied. I cried for days. That rejection pushed me to volunteer at a community center where I met a mentor. Years later I used those connections to start a nonprofit that helps other immigrants access resources."
+      },
+      {
+        id: 's2',
+        region: 'Asia',
+        title: 'Lost Language, Found Work',
+        body: "I struggled with English in my first job; I couldn't communicate well and was passed over for promotion. Instead of quitting, I practiced during commute hours and joined a small study group — that 'failure' at interviews made me study harder and eventually land a better job."
+      },
+      {
+        id: 's3',
+        region: 'Europe',
+        title: 'Credential Rejection, New Skills',
+        body: "My professional degree wasn't recognized at first. I was devastated. I enrolled in a coding bootcamp and discovered a passion for design. The setback rerouted my career into tech, and now I mentor others navigating credential barriers."
+      }
+    ];
+
+    // Templates to "simulate AI generation" — combine pieces to make a new story.
+    const storyTemplates = {
+      openings: [
+        "When my first plan fell through, I felt like everything had collapsed.",
+        "The rejection letter landed like a punch, and for weeks I couldn't breathe.",
+        "At first, I thought I'd failed forever; then I noticed what I'd learned."
+      ],
+      setbacks: [
+        "A visa denial forced me to rethink my timeline.",
+        "A job rejection pushed me to learn new tools.",
+        "My certification wasn't accepted, so I sought a different path."
+      ],
+      turningPoints: [
+        "I joined a community workshop where I discovered a new skill.",
+        "I started small volunteer work that later led to steady employment.",
+        "I enrolled in night classes and slowly rebuilt my confidence."
+      ],
+      lessons: [
+        "That failure taught me resilience and how to ask for help.",
+        "This setback became the map to a new opportunity I hadn't seen before.",
+        "I learned that the right community can turn failure into momentum."
+      ]
+    };
+
+    /***********************
+     * DOM references
+     ***********************/
+    const storiesList = document.getElementById('stories-list');
+    const genBtn = document.getElementById('gen-story');
+    const openSubmissionBtn = document.getElementById('open-submission');
+    const brokenLinkBtn = document.getElementById('broken-link');
+
+    const postsEl = document.getElementById('posts');
+    const forumForm = document.getElementById('forum-form');
+    const authorInput = document.getElementById('author');
+    const messageInput = document.getElementById('message');
+    const clearPostsBtn = document.getElementById('clear-posts');
+    const downloadBtn = document.getElementById('download-json');
+    const importBtn = document.getElementById('import-json');
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSub = document.getElementById('modal-sub');
+    const modalBody = document.getElementById('modal-body');
+    const modalClose = document.getElementById('modal-close');
+
+    const mapInfo = document.getElementById('map-info');
+
+    /***************************
+     * Utility & rendering fns
+     ***************************/
+    function renderStories(){
+      storiesList.innerHTML = '';
+      const stories = JSON.parse(localStorage.getItem('bbs_stories') || 'null') || sampleStories;
+      stories.slice().reverse().forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'story';
+        div.innerHTML = `
+          <small>${escapeHtml(s.region)} • ${escapeHtml(s.title)}</small>
+          <p>${escapeHtml(s.body)}</p>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn-ghost" onclick="shareStory('${s.id}')">Share</button>
+            <button class="btn-ghost" onclick="markFavorite('${s.id}')">⭐ Save</button>
+          </div>
+        `;
+        storiesList.appendChild(div);
+      });
+    }
+
+    // very small html-escape to avoid injection in this demo
+    function escapeHtml(str){
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function saveStory(story){
+      const current = JSON.parse(localStorage.getItem('bbs_stories') || 'null') || sampleStories.slice();
+      // ensure unique id
+      story.id = 's' + Date.now();
+      current.push(story);
+      localStorage.setItem('bbs_stories', JSON.stringify(current));
+      renderStories();
+    }
+
+    // Simulate "AI-generated" story by random template joins
+    function generateStory(){
+      const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+      const regionChoices = ['North America','South America','Europe','Africa','Asia','Oceania'];
+      const story = {
+        id: 'gen-' + Date.now(),
+        region: pick(regionChoices),
+        title: pick(['Rejection to Reinvention','Denied but Determined','From No to Next','The Unexpected Mentor']),
+        body: `${pick(storyTemplates.openings)} ${pick(storyTemplates.setbacks)} ${pick(storyTemplates.turningPoints)} ${pick(storyTemplates.lessons)}`
+      };
+      // store in local demo list (not overwriting sample unless user posts)
+      saveStory(story);
+      showModal('(Generated Story)', `<strong>${escapeHtml(story.title)}</strong><p>${escapeHtml(story.body)}</p>`);
+    }
+
+    // simple modal helper
+    function showModal(title, bodyHtml){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = bodyHtml;
+      modal.setAttribute('aria-hidden','false');
+      modal.style.display = 'flex';
+    }
+    function closeModal(){
+      modal.setAttribute('aria-hidden','true');
+      modal.style.display = 'none';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e){
+      if(e.target === modal) closeModal();
+    });
+
+    // "broken link" intentionally triggers a 404-like encouraging popup
+    function showBrokenLinkPopup(){
+      showModal('(404) Application Not Found', `
+        <p>We couldn't find the document you were looking for — and that's okay. <strong>Failures redirect.</strong></p>
+        <p class="muted">Try: reach out to a mentor, ask for feedback, or try a different approach. The next path might be better than the one you lost.</p>
+      `);
+    }
+
+    // Share + Save (demo actions)
+    window.shareStory = function(id){
+      showModal('Share Story', `<p>Share this story as inspiration. (Demo action for story <strong>${id}</strong>.)</p>`);
+    }
+    window.markFavorite = function(id){
+      alert('Saved story ' + id + ' to your "favorites" (demo).');
+    }
+
+    /***************************
+     * Forum logic (localStorage)
+     ***************************/
+    function loadPosts(){
+      return JSON.parse(localStorage.getItem('bbs_forum') || '[]');
+    }
+    function savePosts(posts){
+      localStorage.setItem('bbs_forum', JSON.stringify(posts));
+    }
+    function renderPosts(){
+      const posts = loadPosts().slice().reverse();
+      postsEl.innerHTML = '';
+      if(!posts.length){
+        postsEl.innerHTML = `<div class="hint">No posts yet — share something to start the conversation.</div>`;
+        return;
+      }
+      posts.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'post';
+        div.innerHTML = `<small>${escapeHtml(p.nickname || 'Anonymous')} • ${new Date(p.time).toLocaleString()}</small>
+                         <p>${escapeHtml(p.message)}</p>`;
+        postsEl.appendChild(div);
+      });
+    }
+
+    forumForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const nickname = authorInput.value.trim().slice(0,40);
+      const message = messageInput.value.trim().slice(0,1000);
+      if(!message) return alert('Please write a short message about a failure and what it taught you.');
+      const posts = loadPosts();
+      posts.push({nickname: nickname || 'Anonymous', message, time: Date.now()});
+      savePosts(posts);
+      renderPosts();
+      forumForm.reset();
+    });
+
+    clearPostsBtn.addEventListener('click', function(){
+      if(!confirm('Clear all forum posts from this device? This is local to your browser.')) return;
+      localStorage.removeItem('bbs_forum');
+      renderPosts();
+    });
+
+    downloadBtn.addEventListener('click', function(){
+      const data = JSON.stringify(loadPosts(), null, 2);
+      const blob = new Blob([data], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'bbs_forum_export.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Demo import to pre-fill forum with a few entries
+    importBtn.addEventListener('click', function(){
+      const demo = [
+        {nickname:'María', message:'My first job fell apart due to paperwork. I learned to ask help and now I navigate forms for others.', time: Date.now() - 1000*60*60*24*30},
+        {nickname:'A.K.', message:'I failed an entrance exam. I used that pain to study differently. Now I teach the same exam prep.', time: Date.now() - 1000*60*60*24*7}
+      ];
+      savePosts(demo);
+      renderPosts();
+    });
+
+    /***************************
+     * Map interactions
+     ***************************/
+    const regionMap = {
+      'region-north-america': {
+        title: 'North America',
+        failures: [
+          'Visa delays and uncertain timelines.',
+          'Credential recognition problems.',
+          'Language & culture shock affecting early work.'
+        ],
+        lesson: 'Use community networks; volunteer; find mentors who help translate credentials into opportunities.'
+      },
+      'region-south-america': {
+        title: 'South America',
+        failures: [
+          'Economic instability forcing mid-migration changes.',
+          'Documentation gaps causing temporary statuses.'
+        ],
+        lesson: 'Adaptive skill-building and flexible planning can turn disruption into a new career path.'
+      },
+      'region-europe': {
+        title: 'Europe',
+        failures: [
+          'Difficulty accessing local job markets.',
+          'Initial network is often tiny; rejections pile up.'
+        ],
+        lesson: 'Micro-internships and local volunteering create traction faster than sending resumes cold.'
+      },
+      'region-africa': {
+        title: 'Africa',
+        failures: [
+          'Recognition of rural skills in urban markets is weak.',
+          'Language and policy barriers.'
+        ],
+        lesson: 'Document your work, build a portfolio, and partner with organizations that bridge local-global gaps.'
+      },
+      'region-asia': {
+        title: 'Asia',
+        failures: [
+          'Overqualification in one market, underqualification in another.',
+          'Sudden geopolitical disruptions.'
+        ],
+        lesson: 'Reskilling and small entrepreneurship can convert a credential mismatch into economic independence.'
+      },
+      'region-oceania': {
+        title: 'Oceania',
+        failures: [
+          'Isolation & distance reduce visible opportunities.',
+          'Niche licensing requirements.'
+        ],
+        lesson: 'Remote work and digital portfolios help bridge geographic barriers.'
+      }
+    };
+
+    // Attach event listeners to region rects
+    document.querySelectorAll('.region').forEach(el => {
+      el.addEventListener('click', function(){
+        const info = regionMap[this.id];
+        if(!info) return;
+        mapInfo.innerHTML = `
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div class="tag">${escapeHtml(info.title)}</div>
+              <div class="hint small">Common setbacks</div>
+            </div>
+            <ul style="margin:8px 0 6px 18px">
+              ${info.failures.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+            </ul>
+            <div class="muted small"><strong>Often this leads to:</strong> ${escapeHtml(info.lesson)}</div>
+          </div>
+        `;
+      });
+      // hover effect
+      el.addEventListener('mouseenter', () => { el.style.opacity = 0.95; });
+      el.addEventListener('mouseleave', () => { el.style.opacity = 1; });
+    });
+
+    /***************************
+     * Nav & interactions
+     ***************************/
+    document.getElementById('nav-stories').addEventListener('click', ()=>document.getElementById('section-stories').scrollIntoView({behavior:'smooth'}));
+    document.getElementById('nav-map').addEventListener('click', ()=>document.getElementById('section-map').scrollIntoView({behavior:'smooth'}));
+    document.getElementById('nav-forum').addEventListener('click', ()=>document.getElementById('section-forum').scrollIntoView({behavior:'smooth'}));
+
+    genBtn.addEventListener('click', generateStory);
+    openSubmissionBtn.addEventListener('click', ()=> {
+      document.getElementById('section-forum').scrollIntoView({behavior:'smooth'});
+      authorInput.focus();
+    });
+    brokenLinkBtn.addEventListener('click', showBrokenLinkPopup);
+
+    // allow users to create a story via modal (connects to 'saveStory')
+    // small accessible prompt flow
+    function promptNewStory(){
+      const region = prompt('Region (e.g., North America, Asia):', 'North America');
+      if(region === null) return;
+      const title = prompt('Short title (e.g., "Denied, then Driving")', 'My Failure, My Lesson');
+      if(title === null) return;
+      const body = prompt('Write the short story (what happened & what you learned):', 'My application failed, then...');
+      if(body === null) return;
+      saveStory({region: region || 'Unknown', title: title || 'Untitled', body: body || ''});
+    }
+    // link to "Share Your Story" button
+    openSubmissionBtn.addEventListener('dblclick', promptNewStory); // double-click to open prompt (keeps accidental clicks safe)
+    openSubmissionBtn.title = 'Click to open forum. Double-click to add a story via prompt (demo).';
+
+    /***************************
+     * Persist sample stories if user has none
+     ***************************/
+    if(!localStorage.getItem('bbs_stories')){
+      localStorage.setItem('bbs_stories', JSON.stringify(sampleStories));
+    }
+
+    // load saved forum sample if none exists
+    if(!localStorage.getItem('bbs_forum')){
+      localStorage.setItem('bbs_forum', JSON.stringify([]));
+    }
+
+    // render initial
+    renderStories();
+    renderPosts();
+
+    /***************************
+     * Small helpers / extras
+     ***************************/
+    // Expose a couple helpers to global for demo interactions (not necessary in production)
+    window.generateStory = generateStory;
+    window.showBrokenLinkPopup = showBrokenLinkPopup;
+
+    // Simple keyboard escape to close modal
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeModal();
+    });
+
+  </script>
+</body>
+</html>
